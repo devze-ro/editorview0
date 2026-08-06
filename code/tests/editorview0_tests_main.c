@@ -74,15 +74,7 @@ harness_input(TestHarness *harness, UI0S32 width, UI0S32 height)
 static const UI0ControlRecord *
 control_for_id(const EditorView0Frame *frame, UI0ID id)
 {
-  UI0S32 index;
-  for (index = 0; frame && index < frame->controls.record_count; ++index)
-  {
-    if (frame->controls.records[index].id == id)
-    {
-      return &frame->controls.records[index];
-    }
-  }
-  return 0;
+  return editorview0_control_for_id(frame, id);
 }
 
 static UI0U64
@@ -160,6 +152,10 @@ test_wide_light_frame(void)
   CHECK(label && label->text_length == 15 && memcmp(label->text, "Quarterly notes", 15) == 0,
         "host can resolve shared title text by UI0 source id");
   CHECK(editorview0_label_for_id(&frame, 0) == 0, "zero label id is rejected");
+  CHECK(editorview0_control_for_id(&frame, 0) == 0,
+        "zero control id is rejected");
+  CHECK(editorview0_text_input_for_id(&frame, ui0_id_from_string("editorview.find.text")) == 0,
+        "closed Find has no stale text-input record");
 }
 
 static void
@@ -180,6 +176,9 @@ test_compact_find_frame(void)
   CHECK(frame.compact, "narrow viewport selects compact composition");
   CHECK(frame.find_rect.h == 88, "compact find and replace uses two bounded rows");
   CHECK(frame.text_inputs.record_count == 2, "find and replace fields use UI0 text inputs");
+  CHECK(editorview0_text_input_for_id(&frame,
+        ui0_id_from_string("editorview.find.text")) != 0,
+        "host can resolve the shared Find field for native accessibility");
   CHECK(frame.layout.error_flags == UI0LayoutError_None, "compact layout has no UI0 errors");
   CHECK(frame.document_rect.w > 0 && frame.document_rect.h >= 120,
         "compact layout preserves a usable document surface");
@@ -196,7 +195,7 @@ test_medium_toolbar_frame(void)
   EditorView0FrameInput input;
   EditorView0Frame frame;
   harness_init(&harness);
-  input = harness_input(&harness, 640, 640);
+  input = harness_input(&harness, 820, 640);
   CHECK(editorview0_build_frame(&harness.state, &input, &harness.storage, &frame),
         "medium editor frame builds");
   CHECK(frame.compact && !frame.minimal_toolbar,

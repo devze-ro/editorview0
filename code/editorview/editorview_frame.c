@@ -254,58 +254,58 @@ editorview0_build_layout(const EditorView0FrameInput *input,
                                      fixed_full_width, ui0_size_fixed(toolbar_height),
                                      ui0_insets_xy(3, 5), control_gap, UI0BoxFlag_Clip);
   ids->save = editorview0_add_box(&frame->layout, "editorview.toolbar.save", ids->toolbar,
-                                  UI0Axis_X, ui0_size_fixed(frame->compact ? 46 : 64),
+                                  UI0Axis_X, ui0_size_fixed(frame->compact ? 52 : 64),
                                   ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
   ids->undo = editorview0_add_box(&frame->layout, "editorview.toolbar.undo", ids->toolbar,
-                                  UI0Axis_X, ui0_size_fixed(frame->compact ? 38 : 58),
+                                  UI0Axis_X, ui0_size_fixed(frame->compact ? 48 : 64),
                                   ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
   ids->redo = editorview0_add_box(&frame->layout, "editorview.toolbar.redo", ids->toolbar,
-                                  UI0Axis_X, ui0_size_fixed(frame->compact ? 38 : 58),
+                                  UI0Axis_X, ui0_size_fixed(frame->compact ? 48 : 64),
                                   ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
-  if (!frame->minimal_toolbar || input->viewport.w >= 330)
+  if (!frame->minimal_toolbar || input->viewport.w >= 390)
   {
     ids->bold = editorview0_add_box(&frame->layout, "editorview.toolbar.bold", ids->toolbar,
-                                    UI0Axis_X, ui0_size_fixed(frame->compact ? 30 : 52),
+                                    UI0Axis_X, ui0_size_fixed(frame->compact ? 34 : 60),
                                     ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
     ids->italic = editorview0_add_box(&frame->layout, "editorview.toolbar.italic", ids->toolbar,
-                                      UI0Axis_X, ui0_size_fixed(frame->compact ? 30 : 52),
+                                      UI0Axis_X, ui0_size_fixed(frame->compact ? 34 : 60),
                                       ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
   }
   if (!frame->minimal_toolbar)
   {
     ids->link = editorview0_add_box(&frame->layout, "editorview.toolbar.link", ids->toolbar,
-                                    UI0Axis_X, ui0_size_fixed(frame->compact ? 36 : 52),
+                                    UI0Axis_X, ui0_size_fixed(frame->compact ? 48 : 60),
                                     ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
     ids->media = editorview0_add_box(&frame->layout, "editorview.toolbar.media", ids->toolbar,
-                                     UI0Axis_X, ui0_size_fixed(frame->compact ? 40 : 60),
+                                     UI0Axis_X, ui0_size_fixed(frame->compact ? 56 : 68),
                                      ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
     ids->heading = editorview0_add_box(&frame->layout, "editorview.toolbar.heading", ids->toolbar,
-                                       UI0Axis_X, ui0_size_fixed(frame->compact ? 32 : 72),
+                                       UI0Axis_X, ui0_size_fixed(frame->compact ? 40 : 86),
                                        ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
     ids->inline_code = editorview0_add_box(&frame->layout, "editorview.toolbar.inline_code", ids->toolbar,
-                                           UI0Axis_X, ui0_size_fixed(frame->compact ? 36 : 56),
+                                           UI0Axis_X, ui0_size_fixed(frame->compact ? 52 : 96),
                                            ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
   }
   ids->inline_menu = editorview0_add_box(&frame->layout, "editorview.toolbar.inline_menu", ids->toolbar,
-                                         UI0Axis_X, ui0_size_fixed(frame->compact ? 38 : 62),
+                                         UI0Axis_X, ui0_size_fixed(frame->compact ? 52 : 68),
                                          ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
   if (!frame->minimal_toolbar)
   {
     ids->block_menu = editorview0_add_box(&frame->layout, "editorview.toolbar.block_menu", ids->toolbar,
-                                          UI0Axis_X, ui0_size_fixed(frame->compact ? 40 : 62),
+                                          UI0Axis_X, ui0_size_fixed(frame->compact ? 56 : 68),
                                           ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
     ids->table_menu = editorview0_add_box(&frame->layout, "editorview.toolbar.table_menu", ids->toolbar,
-                                          UI0Axis_X, ui0_size_fixed(frame->compact ? 40 : 62),
+                                          UI0Axis_X, ui0_size_fixed(frame->compact ? 56 : 68),
                                           ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
   }
   if (!frame->compact)
   {
     ids->mode = editorview0_add_box(&frame->layout, "editorview.toolbar.mode", ids->toolbar,
-                                    UI0Axis_X, ui0_size_fill(1, 48, UI0LayoutNoMax),
+                                    UI0Axis_X, ui0_size_fill(1, 100, UI0LayoutNoMax),
                                     ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
   }
   ids->open_find = editorview0_add_box(&frame->layout, "editorview.toolbar.find", ids->toolbar,
-                                       UI0Axis_X, ui0_size_fixed(frame->compact ? 42 : 62),
+                                       UI0Axis_X, ui0_size_fixed(frame->compact ? 50 : 68),
                                        ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
   if (input->find_open)
   {
@@ -483,8 +483,8 @@ editorview0_build_frame(EditorView0State *state,
   memset(storage->label_records, 0,
          (size_t)storage->label_record_capacity * sizeof(storage->label_records[0]));
   out_frame->viewport = input->viewport;
-  out_frame->compact = input->viewport.w < 940;
-  out_frame->minimal_toolbar = input->viewport.w < 580;
+  out_frame->compact = input->viewport.w < 1080;
+  out_frame->minimal_toolbar = input->viewport.w < 760;
   out_frame->labels = storage->label_records;
   out_frame->resolved_theme = editorview0_resolve_theme(input->appearance);
   out_frame->draw_theme = ui0_draw_theme_from_resolved(&out_frame->resolved_theme);
@@ -721,6 +721,41 @@ editorview0_label_for_id(const EditorView0Frame *frame, UI0ID id)
   return 0;
 }
 
+const UI0ControlRecord *
+editorview0_control_for_id(const EditorView0Frame *frame, UI0ID id)
+{
+  UI0S32 index;
+  if (!frame || !frame->valid || !frame->controls.records || id == 0)
+  {
+    return 0;
+  }
+  for (index = 0; index < frame->controls.record_count; ++index)
+  {
+    if (frame->controls.records[index].id == id)
+    {
+      return &frame->controls.records[index];
+    }
+  }
+  return 0;
+}
+
+const UI0TextInputRecord *
+editorview0_text_input_for_id(const EditorView0Frame *frame, UI0ID id)
+{
+  UI0S32 index;
+  if (!frame || !frame->valid || !frame->text_inputs.records || id == 0)
+  {
+    return 0;
+  }
+  for (index = 0; index < frame->text_inputs.record_count; ++index)
+  {
+    if (frame->text_inputs.records[index].id == id)
+    {
+      return &frame->text_inputs.records[index];
+    }
+  }
+  return 0;
+}
 PresentationEngineRect
 editorview0_document_viewport(const EditorView0Frame *frame)
 {

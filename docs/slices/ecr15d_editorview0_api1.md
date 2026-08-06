@@ -17,7 +17,8 @@ The package exposes:
 - UI0-owned focus traversal and editable Find/Replace text fields;
 - caller-owned storage and text buffers;
 - stable action flags rather than product callbacks or global policy;
-- stable label lookup for rendering UI0 text commands without local widgets;
+- stable label, control-record, and text-input-record lookup for rendering and
+  native accessibility without local widget geometry;
 - an exact Editor0 document viewport and a composition-fit validator.
 
 ## Ownership closure
@@ -49,14 +50,17 @@ No dependency API or version was changed by this slice.
 - PowerShell exact dependency/API/version guard: passed.
 - Architecture and ownership audit: passed.
 - Strict MSVC C11 `/W4 /WX` build: passed.
-- Headless API acceptance: 74 checks, zero failures.
+- Headless API acceptance: 77 checks, zero failures.
 - Deterministic layout/control/draw aggregate:
-  `bb8946fb6a91d52a`.
+  `11f0ac8ba856dea2`.
 - Wide/compact layout, light/dark/high contrast, pointer/keyboard parity,
   disabled state, Find editing/commit, label lookup, insufficient storage,
   invalid viewport/buffer, exact Editor0 viewport, and out-of-bounds document
   refusal: passed.
-- `git diff --check`: required before local commit.
+- Compact-width label sizing and the minimal/complete-toolbar breakpoints were
+  corrected after inspection of a real re10 capture; the shared frame now
+  removes secondary controls before labels can clip.
+- `git diff --check`: passed.
 
 ## Explicit non-claims
 

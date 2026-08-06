@@ -164,6 +164,10 @@ UI0B32 editorview0_action_has(const EditorView0Frame *frame,
                               EditorView0ActionFlags action);
 const EditorView0LabelRecord *editorview0_label_for_id(const EditorView0Frame *frame,
                                                        UI0ID id);
+const UI0ControlRecord *editorview0_control_for_id(const EditorView0Frame *frame,
+                                                   UI0ID id);
+const UI0TextInputRecord *editorview0_text_input_for_id(const EditorView0Frame *frame,
+                                                        UI0ID id);
 PresentationEngineRect editorview0_document_viewport(const EditorView0Frame *frame);
 UI0B32 editorview0_document_frame_fits(const EditorView0Frame *view,
                                        const EditorHeadlessUiFrame *document);

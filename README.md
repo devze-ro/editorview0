@@ -38,13 +38,17 @@ The public API is `EDITORVIEW0_API_VERSION 1`. Exact development pins are in
 5. Require `editorview0_document_frame_fits` before presenting the composed
    document.
 6. Render UI0 commands and resolve their text through
-   `editorview0_label_for_id`.
+   `editorview0_label_for_id`. Resolve exact shared control and text-field
+   records through `editorview0_control_for_id` and
+   `editorview0_text_input_for_id` when a native adapter needs authoritative
+   bounds.
 7. Apply action flags in the product host. Save, recovery, and lifecycle policy
    remain outside this package.
 
-The layout is responsive without hiding critical actions: a compact surface
-retains Save, Undo, Redo, More, and Find; medium and wide layouts expose the complete formatting action set, while Find/Replace becomes two
-bounded rows. Light, dark, and high-contrast appearances are resolved only
+The layout is responsive without hiding or clipping critical actions: a minimal
+surface retains Save, Undo, Redo, More, and Find; medium and wide layouts expose
+the complete formatting action set, while Find/Replace becomes two bounded
+rows. Light, dark, and high-contrast appearances are resolved only
 through UI0 semantic tokens.
 
 ## Validation
