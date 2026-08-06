@@ -253,6 +253,12 @@ editorview0_document_push_inline(EditorView0DocumentFrame *frame,
       at += 1;
       continue;
     }
+    if (kind == EditorView0DocumentSpan_Media &&
+        !editorview0_document_push_marker(frame, storage, row_index, row,
+          at, close_at + close_size, EditorView0DocumentMarker_Media, 0))
+    {
+      return 0;
+    }
     if (!editorview0_document_push_span(frame, storage, row_index, row,
                                         plain_start, at, plain_kind,
                                         EditorView0DocumentSpanFlag_None) ||
@@ -321,9 +327,14 @@ editorview0_document_build(const EditorView0DocumentBuildInput *input,
     {
       row->flags |= EditorView0DocumentRow_SoftWrapped;
     }
+    UI0B32 cursor_at_end_belongs_here =
+      (input->source->cursor == source->source_end &&
+       (row_index + 1 == source_count ||
+        input->source->rows[row_index + 1].source_start > input->source->cursor));
     UI0B32 active = input->reveal_active_source &&
                     input->source->cursor >= source->source_start &&
-                    input->source->cursor <= source->source_end;
+                    (input->source->cursor < source->source_end ||
+                     cursor_at_end_belongs_here);
     UI0U64 start = 0;
     UI0U64 end = source->text.size;
     const char *text = (const char *)source->text.str;
