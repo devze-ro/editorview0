@@ -16,6 +16,11 @@ typedef struct EditorView0LayoutIds
   UI0S32 bold;
   UI0S32 italic;
   UI0S32 link;
+  UI0S32 media;
+  UI0S32 inline_code;
+  UI0S32 inline_menu;
+  UI0S32 block_menu;
+  UI0S32 table_menu;
   UI0S32 heading;
   UI0S32 mode;
   UI0S32 open_find;
@@ -249,36 +254,59 @@ editorview0_build_layout(const EditorView0FrameInput *input,
                                      fixed_full_width, ui0_size_fixed(toolbar_height),
                                      ui0_insets_xy(3, 5), control_gap, UI0BoxFlag_Clip);
   ids->save = editorview0_add_box(&frame->layout, "editorview.toolbar.save", ids->toolbar,
-                                  UI0Axis_X, ui0_size_fixed(frame->compact ? 52 : 64),
+                                  UI0Axis_X, ui0_size_fixed(frame->compact ? 46 : 64),
                                   ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
   ids->undo = editorview0_add_box(&frame->layout, "editorview.toolbar.undo", ids->toolbar,
-                                  UI0Axis_X, ui0_size_fixed(frame->compact ? 44 : 58),
+                                  UI0Axis_X, ui0_size_fixed(frame->compact ? 38 : 58),
                                   ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
   ids->redo = editorview0_add_box(&frame->layout, "editorview.toolbar.redo", ids->toolbar,
-                                  UI0Axis_X, ui0_size_fixed(frame->compact ? 44 : 58),
+                                  UI0Axis_X, ui0_size_fixed(frame->compact ? 38 : 58),
                                   ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
-  ids->bold = editorview0_add_box(&frame->layout, "editorview.toolbar.bold", ids->toolbar,
-                                  UI0Axis_X, ui0_size_fixed(frame->compact ? 36 : 52),
-                                  ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
-  ids->italic = editorview0_add_box(&frame->layout, "editorview.toolbar.italic", ids->toolbar,
-                                    UI0Axis_X, ui0_size_fixed(frame->compact ? 36 : 52),
+  if (!frame->minimal_toolbar || input->viewport.w >= 330)
+  {
+    ids->bold = editorview0_add_box(&frame->layout, "editorview.toolbar.bold", ids->toolbar,
+                                    UI0Axis_X, ui0_size_fixed(frame->compact ? 30 : 52),
                                     ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
-  if (!frame->compact)
+    ids->italic = editorview0_add_box(&frame->layout, "editorview.toolbar.italic", ids->toolbar,
+                                      UI0Axis_X, ui0_size_fixed(frame->compact ? 30 : 52),
+                                      ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
+  }
+  if (!frame->minimal_toolbar)
   {
     ids->link = editorview0_add_box(&frame->layout, "editorview.toolbar.link", ids->toolbar,
-                                    UI0Axis_X, ui0_size_fixed(52), ui0_size_fixed(button_h),
-                                    none, 0, UI0BoxFlag_Clip);
+                                    UI0Axis_X, ui0_size_fixed(frame->compact ? 36 : 52),
+                                    ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
+    ids->media = editorview0_add_box(&frame->layout, "editorview.toolbar.media", ids->toolbar,
+                                     UI0Axis_X, ui0_size_fixed(frame->compact ? 40 : 60),
+                                     ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
     ids->heading = editorview0_add_box(&frame->layout, "editorview.toolbar.heading", ids->toolbar,
-                                       UI0Axis_X, ui0_size_fixed(72), ui0_size_fixed(button_h),
-                                       none, 0, UI0BoxFlag_Clip);
+                                       UI0Axis_X, ui0_size_fixed(frame->compact ? 32 : 72),
+                                       ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
+    ids->inline_code = editorview0_add_box(&frame->layout, "editorview.toolbar.inline_code", ids->toolbar,
+                                           UI0Axis_X, ui0_size_fixed(frame->compact ? 36 : 56),
+                                           ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
+  }
+  ids->inline_menu = editorview0_add_box(&frame->layout, "editorview.toolbar.inline_menu", ids->toolbar,
+                                         UI0Axis_X, ui0_size_fixed(frame->compact ? 38 : 62),
+                                         ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
+  if (!frame->minimal_toolbar)
+  {
+    ids->block_menu = editorview0_add_box(&frame->layout, "editorview.toolbar.block_menu", ids->toolbar,
+                                          UI0Axis_X, ui0_size_fixed(frame->compact ? 40 : 62),
+                                          ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
+    ids->table_menu = editorview0_add_box(&frame->layout, "editorview.toolbar.table_menu", ids->toolbar,
+                                          UI0Axis_X, ui0_size_fixed(frame->compact ? 40 : 62),
+                                          ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
+  }
+  if (!frame->compact)
+  {
     ids->mode = editorview0_add_box(&frame->layout, "editorview.toolbar.mode", ids->toolbar,
                                     UI0Axis_X, ui0_size_fill(1, 48, UI0LayoutNoMax),
                                     ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
   }
   ids->open_find = editorview0_add_box(&frame->layout, "editorview.toolbar.find", ids->toolbar,
-                                       UI0Axis_X, ui0_size_fixed(frame->compact ? 48 : 62),
+                                       UI0Axis_X, ui0_size_fixed(frame->compact ? 42 : 62),
                                        ui0_size_fixed(button_h), none, 0, UI0BoxFlag_Clip);
-
   if (input->find_open)
   {
     ids->find = editorview0_add_box(&frame->layout, "editorview.find", ids->root,
@@ -433,7 +461,7 @@ editorview0_build_frame(EditorView0State *state,
   }
   memset(out_frame, 0, sizeof(*out_frame));
   if (!state || !input || !editorview0_storage_is_valid(storage) ||
-      input->viewport.w < 320 || input->viewport.h < 360 ||
+      input->viewport.w < 280 || input->viewport.h < 340 ||
       input->appearance < EditorView0Appearance_Light ||
       input->appearance > EditorView0Appearance_HighContrast)
   {
@@ -455,7 +483,8 @@ editorview0_build_frame(EditorView0State *state,
   memset(storage->label_records, 0,
          (size_t)storage->label_record_capacity * sizeof(storage->label_records[0]));
   out_frame->viewport = input->viewport;
-  out_frame->compact = input->viewport.w < 760;
+  out_frame->compact = input->viewport.w < 940;
+  out_frame->minimal_toolbar = input->viewport.w < 580;
   out_frame->labels = storage->label_records;
   out_frame->resolved_theme = editorview0_resolve_theme(input->appearance);
   out_frame->draw_theme = ui0_draw_theme_from_resolved(&out_frame->resolved_theme);
@@ -512,29 +541,56 @@ editorview0_build_frame(EditorView0State *state,
                               "Redo", input->can_redo ? UI0Control_None : UI0Control_Disabled);
   editorview0_take_action(out_frame, result, EditorView0Action_Redo);
   disabled = input->read_only ? UI0Control_Disabled : UI0Control_None;
-  result = editorview0_button(state, out_frame, storage, "editorview.action.bold", ids.bold,
-                              out_frame->compact ? "B" : "Bold",
-                              disabled | (input->bold_selected ? UI0Control_Selected : UI0Control_None));
-  editorview0_take_action(out_frame, result, EditorView0Action_Bold);
-  result = editorview0_button(state, out_frame, storage, "editorview.action.italic", ids.italic,
-                              out_frame->compact ? "I" : "Italic",
-                              disabled | (input->italic_selected ? UI0Control_Selected : UI0Control_None));
-  editorview0_take_action(out_frame, result, EditorView0Action_Italic);
-  if (!out_frame->compact)
+  if (ids.bold != UI0LayoutInvalidIndex)
+  {
+    result = editorview0_button(state, out_frame, storage, "editorview.action.bold", ids.bold,
+                                out_frame->compact ? "B" : "Bold",
+                                disabled | (input->bold_selected ? UI0Control_Selected : UI0Control_None));
+    editorview0_take_action(out_frame, result, EditorView0Action_Bold);
+  }
+  if (ids.italic != UI0LayoutInvalidIndex)
+  {
+    result = editorview0_button(state, out_frame, storage, "editorview.action.italic", ids.italic,
+                                out_frame->compact ? "I" : "Italic",
+                                disabled | (input->italic_selected ? UI0Control_Selected : UI0Control_None));
+    editorview0_take_action(out_frame, result, EditorView0Action_Italic);
+  }
+  if (!out_frame->minimal_toolbar)
   {
     result = editorview0_button(state, out_frame, storage, "editorview.action.link", ids.link,
                                 "Link", disabled);
     editorview0_take_action(out_frame, result, EditorView0Action_Link);
+    result = editorview0_button(state, out_frame, storage, "editorview.action.media", ids.media,
+                                "Media", disabled);
+    editorview0_take_action(out_frame, result, EditorView0Action_Media);
     result = editorview0_button(state, out_frame, storage, "editorview.action.heading", ids.heading,
-                                "Heading", disabled | (input->heading_selected
-                                  ? UI0Control_Selected : UI0Control_None));
+                                out_frame->compact ? "H1" : "Heading",
+                                disabled | (input->heading_selected ? UI0Control_Selected : UI0Control_None));
     editorview0_take_action(out_frame, result, EditorView0Action_Heading);
+    result = editorview0_button(state, out_frame, storage, "editorview.action.inline_code", ids.inline_code,
+                                out_frame->compact ? "Code" : "Inline code",
+                                disabled | (input->inline_code_selected ? UI0Control_Selected : UI0Control_None));
+    editorview0_take_action(out_frame, result, EditorView0Action_InlineCode);
+  }
+  result = editorview0_button(state, out_frame, storage, "editorview.action.inline_menu", ids.inline_menu,
+                              "More", disabled);
+  editorview0_take_action(out_frame, result, EditorView0Action_InlineMenu);
+  if (!out_frame->minimal_toolbar)
+  {
+    result = editorview0_button(state, out_frame, storage, "editorview.action.block_menu", ids.block_menu,
+                                "Block", disabled);
+    editorview0_take_action(out_frame, result, EditorView0Action_BlockMenu);
+    result = editorview0_button(state, out_frame, storage, "editorview.action.table_menu", ids.table_menu,
+                                "Table", disabled);
+    editorview0_take_action(out_frame, result, EditorView0Action_TableMenu);
+  }
+  if (!out_frame->compact)
+  {
     editorview0_label(out_frame, storage, "editorview.toolbar.mode.label", ids.mode, mode);
   }
   result = editorview0_button(state, out_frame, storage, "editorview.action.open_find", ids.open_find,
                               "Find", input->find_open ? UI0Control_Selected : UI0Control_None);
   editorview0_take_action(out_frame, result, EditorView0Action_OpenFind);
-
   if (input->find_open)
   {
     find_buffer = input->find_buffer;

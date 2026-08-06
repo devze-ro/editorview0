@@ -13,7 +13,7 @@ The package exposes:
 
 - responsive wide and compact editor composition;
 - light, dark, and explicit high-contrast semantic appearances;
-- UI0-owned Save, Undo, Redo, formatting, Find, and Replace controls;
+- UI0-owned Save, Undo, Redo, complete production formatting, Find, and Replace controls;
 - UI0-owned focus traversal and editable Find/Replace text fields;
 - caller-owned storage and text buffers;
 - stable action flags rather than product callbacks or global policy;
@@ -49,9 +49,9 @@ No dependency API or version was changed by this slice.
 - PowerShell exact dependency/API/version guard: passed.
 - Architecture and ownership audit: passed.
 - Strict MSVC C11 `/W4 /WX` build: passed.
-- Headless API acceptance: 59 checks, zero failures.
+- Headless API acceptance: 67 checks, zero failures.
 - Deterministic layout/control/draw aggregate:
-  `0ef30f1daacbcae3`.
+  `bb8946fb6a91d52a`.
 - Wide/compact layout, light/dark/high contrast, pointer/keyboard parity,
   disabled state, Find editing/commit, label lookup, insufficient storage,
   invalid viewport/buffer, exact Editor0 viewport, and out-of-bounds document

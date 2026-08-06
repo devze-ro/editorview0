@@ -15,10 +15,10 @@ enum
 {
   EDITORVIEW0_MIN_LAYOUT_BOXES = 32,
   EDITORVIEW0_MIN_SIGNAL_RECORDS = 24,
-  EDITORVIEW0_MIN_CONTROL_RECORDS = 24,
+  EDITORVIEW0_MIN_CONTROL_RECORDS = 32,
   EDITORVIEW0_MIN_TEXT_INPUT_RECORDS = 2,
   EDITORVIEW0_MIN_DRAW_COMMANDS = 192,
-  EDITORVIEW0_MIN_LABEL_RECORDS = 24,
+  EDITORVIEW0_MIN_LABEL_RECORDS = 32,
 };
 
 typedef enum EditorView0Appearance
@@ -48,6 +48,11 @@ enum
   EditorView0Action_FindEdited    = (1u << 13),
   EditorView0Action_ReplaceEdited = (1u << 14),
   EditorView0Action_FindCommitted = (1u << 15),
+  EditorView0Action_Media         = (1u << 16),
+  EditorView0Action_InlineCode    = (1u << 17),
+  EditorView0Action_InlineMenu    = (1u << 18),
+  EditorView0Action_BlockMenu     = (1u << 19),
+  EditorView0Action_TableMenu     = (1u << 20),
 };
 
 typedef UI0U32 EditorView0ErrorFlags;
@@ -112,6 +117,7 @@ typedef struct EditorView0FrameInput
   UI0B32 bold_selected;
   UI0B32 italic_selected;
   UI0B32 heading_selected;
+  UI0B32 inline_code_selected;
   UI0B32 find_open;
   UI0B32 can_find_previous;
   UI0B32 can_find_next;
@@ -126,6 +132,7 @@ typedef struct EditorView0Frame
 {
   UI0B32 valid;
   UI0B32 compact;
+  UI0B32 minimal_toolbar;
   EditorView0ActionFlags actions;
   EditorView0ErrorFlags error_flags;
   UI0Rect viewport;

@@ -142,13 +142,20 @@ test_wide_light_frame(void)
   CHECK(editorview0_storage_is_valid(&harness.storage), "complete caller storage accepted");
   CHECK(editorview0_build_frame(&harness.state, &input, &harness.storage, &frame),
         "wide light frame builds");
-  CHECK(frame.valid && !frame.compact, "wide frame is valid and non-compact");
+  CHECK(frame.valid && !frame.compact && !frame.minimal_toolbar,
+        "wide frame is valid and exposes the complete toolbar");
   CHECK(frame.document_rect.w > 1000 && frame.document_rect.h > 500,
         "wide document surface keeps the dominant area");
   CHECK(frame.controls.record_count >= 18, "wide chrome is composed through UI0 controls");
   CHECK(frame.draw.command_count > frame.controls.record_count,
         "wide chrome resolves to UI0 draw commands");
   CHECK(frame.resolved_theme.kind == UI0ThemeKind_Light, "light appearance resolves through UI0");
+  CHECK(control_for_id(&frame, ui0_id_from_string("editorview.action.media")) != 0,
+        "wide toolbar includes Media");
+  CHECK(control_for_id(&frame, ui0_id_from_string("editorview.action.inline_code")) != 0,
+        "wide toolbar includes inline code");
+  CHECK(control_for_id(&frame, ui0_id_from_string("editorview.action.table_menu")) != 0,
+        "wide toolbar includes table editing");
   label = editorview0_label_for_id(&frame, ui0_id_from_string("editorview.header.title.label"));
   CHECK(label && label->text_length == 15 && memcmp(label->text, "Quarterly notes", 15) == 0,
         "host can resolve shared title text by UI0 source id");
@@ -180,6 +187,26 @@ test_compact_find_frame(void)
         "compact layout removes non-critical link chrome instead of overflowing");
   CHECK(control_for_id(&frame, ui0_id_from_string("editorview.action.save")) != 0,
         "compact layout retains the critical Save action");
+}
+
+static void
+test_medium_toolbar_frame(void)
+{
+  TestHarness harness;
+  EditorView0FrameInput input;
+  EditorView0Frame frame;
+  harness_init(&harness);
+  input = harness_input(&harness, 640, 640);
+  CHECK(editorview0_build_frame(&harness.state, &input, &harness.storage, &frame),
+        "medium editor frame builds");
+  CHECK(frame.compact && !frame.minimal_toolbar,
+        "medium editor uses compact labels with the complete action set");
+  CHECK(control_for_id(&frame, ui0_id_from_string("editorview.action.link")) != 0,
+        "medium toolbar retains Link");
+  CHECK(control_for_id(&frame, ui0_id_from_string("editorview.action.media")) != 0,
+        "medium toolbar retains Media");
+  CHECK(control_for_id(&frame, ui0_id_from_string("editorview.action.table_menu")) != 0,
+        "medium toolbar retains table editing");
 }
 
 static void
@@ -373,11 +400,11 @@ test_invalid_inputs_and_capacity(void)
   EditorView0Frame frame;
   EditorView0Storage short_storage;
   harness_init(&harness);
-  input = harness_input(&harness, 319, 700);
+  input = harness_input(&harness, 279, 700);
   CHECK(!editorview0_build_frame(&harness.state, &input, &harness.storage, &frame) &&
         (frame.error_flags & EditorView0Error_BadInput),
         "too-narrow viewport fails explicitly");
-  input = harness_input(&harness, 960, 359);
+  input = harness_input(&harness, 960, 339);
   CHECK(!editorview0_build_frame(&harness.state, &input, &harness.storage, &frame),
         "too-short viewport fails explicitly");
   short_storage = harness.storage;
@@ -427,6 +454,7 @@ main(void)
 {
   test_wide_light_frame();
   test_compact_find_frame();
+  test_medium_toolbar_frame();
   test_semantic_appearances();
   test_pointer_and_keyboard_actions();
   test_find_text_editing();

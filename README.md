@@ -43,7 +43,7 @@ The public API is `EDITORVIEW0_API_VERSION 1`. Exact development pins are in
    remain outside this package.
 
 The layout is responsive without hiding critical actions: a compact surface
-retains Save, Undo, Redo, Bold, Italic, and Find, while Find/Replace becomes two
+retains Save, Undo, Redo, More, and Find; medium and wide layouts expose the complete formatting action set, while Find/Replace becomes two
 bounded rows. Light, dark, and high-contrast appearances are resolved only
 through UI0 semantic tokens.
 
