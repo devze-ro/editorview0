@@ -8,5 +8,6 @@
 #endif
 
 #include "editorview/editorview_frame.h"
+#include "editorview/editorview_document.h"
 
 #endif /* EDITORVIEW0_H */

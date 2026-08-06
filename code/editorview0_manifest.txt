@@ -1,1 +1,2 @@
 editorview/editorview_frame.c
+editorview/editorview_document.c

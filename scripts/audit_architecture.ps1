@@ -6,14 +6,16 @@ $ErrorActionPreference = 'Stop'
 
 $manifestPath = Join-Path $Root 'code\editorview0_manifest.txt'
 $manifest = @(Get-Content -LiteralPath $manifestPath | Where-Object { $_.Trim() })
-if ($manifest.Count -ne 1 -or $manifest[0].Trim() -ne 'editorview/editorview_frame.c') {
-    throw 'EditorView0 must own exactly one manifest source in API 1'
+$expectedManifest = @('editorview/editorview_frame.c', 'editorview/editorview_document.c')
+if ($manifest.Count -ne $expectedManifest.Count -or
+    (Compare-Object $manifest $expectedManifest -SyncWindow 0)) {
+    throw 'EditorView0 must own exactly its chrome and rich-document modules in API 1'
 }
 
 $ownedCode = Get-ChildItem -LiteralPath (Join-Path $Root 'code\editorview') -Recurse -File |
     Where-Object { $_.Extension -in '.c', '.h' }
-if ($ownedCode.Count -ne 2) {
-    throw "Expected exactly one EditorView0 module pair, found $($ownedCode.Count) files"
+if ($ownedCode.Count -ne 4) {
+    throw "Expected exactly two EditorView0 module pairs, found $($ownedCode.Count) files"
 }
 
 $forbidden = @(
@@ -48,7 +50,7 @@ if ($vendorSources) {
 }
 
 Write-Host 'EditorView0 architecture audit passed'
-Write-Host '  owned module pairs: 1'
+Write-Host '  owned module pairs: 2'
 Write-Host '  dependency source copies: 0'
 Write-Host '  UI0 composition surfaces: layout, controls, focus, text input, tokens, draw'
 Write-Host '  host/platform policy findings: 0'

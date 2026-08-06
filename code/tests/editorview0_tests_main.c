@@ -511,6 +511,8 @@ test_deterministic_frame(void)
   printf("editorview0 frame hash: %016llx\n", (unsigned long long)first_hash);
 }
 
+#include "editorview0_document_tests.inc"
+
 int
 main(void)
 {
@@ -523,6 +525,7 @@ main(void)
   test_find_text_editing();
   test_disabled_save();
   test_document_composition_contract();
+  test_rich_document_projection();
   test_invalid_inputs_and_capacity();
   test_deterministic_frame();
   printf("editorview0 API 1: %d checks, %d failures\n", checks, failures);

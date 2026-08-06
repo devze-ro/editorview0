@@ -63,8 +63,10 @@ if ($ui0Header -notmatch '#define\s+UI0_API_VERSION\s+91\b') {
 }
 
 $manifest = @(Get-Content -LiteralPath (Join-Path $root 'code\editorview0_manifest.txt') | Where-Object { $_.Trim() })
-if ($manifest.Count -ne 1 -or $manifest[0].Trim() -ne 'editorview/editorview_frame.c') {
-    throw 'EditorView0 manifest must contain exactly its single owned source module'
+$expectedManifest = @('editorview/editorview_frame.c', 'editorview/editorview_document.c')
+if ($manifest.Count -ne $expectedManifest.Count -or
+    (Compare-Object $manifest $expectedManifest -SyncWindow 0)) {
+    throw 'EditorView0 manifest must contain exactly its two owned source modules'
 }
 $copiedSources = Get-ChildItem -LiteralPath (Join-Path $root 'vendor') -Recurse -File |
     Where-Object { $_.Extension -in '.c', '.h' }
