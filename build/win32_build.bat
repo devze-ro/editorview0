@@ -60,4 +60,3 @@ echo [win32_build] Strict EditorView0 API 1 build succeeded.
 if "%1"=="no_run" exit /b 0
 "%OUT_DIR%\editorview0_tests.exe" %*
 exit /b %ERRORLEVEL%
-

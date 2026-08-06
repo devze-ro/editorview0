@@ -52,4 +52,3 @@ Write-Host '  owned module pairs: 1'
 Write-Host '  dependency source copies: 0'
 Write-Host '  UI0 composition surfaces: layout, controls, focus, text input, tokens, draw'
 Write-Host '  host/platform policy findings: 0'
-

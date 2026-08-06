@@ -8,4 +8,3 @@
 #define EDITORVIEW0_API_VERSION 1
 
 #endif /* EDITORVIEW0_VERSION_H */
-

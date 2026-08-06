@@ -76,4 +76,3 @@ Write-Host "EditorView0 dependency guard passed"
 Write-Host "  Editor0: $editor0Commit (API 1)"
 Write-Host "  UI0: $ui0Commit (API 91)"
 Write-Host "  ground0: $ground0Commit (Text 1, Presentation 1)"
-

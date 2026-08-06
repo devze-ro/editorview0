@@ -8,4 +8,3 @@ ground0 checkouts. Their sources are not copied into this repository.
 - ground0: MPL-2.0
 
 See `vendor/*_dependency` for the exact development pins.
-

@@ -60,4 +60,3 @@ The strict build uses `/W4 /WX` and runs deterministic layout, interaction,
 keyboard, text-input, appearance, capacity, and Editor0-composition checks.
 The Linux entry point is provided for supported compile closure but native
 Linux validation must not be claimed unless it is actually run on Linux.
-

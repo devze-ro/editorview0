@@ -160,4 +160,3 @@ UI0B32 editorview0_document_frame_fits(const EditorView0Frame *view,
                                        const EditorHeadlessUiFrame *document);
 
 #endif /* EDITORVIEW_FRAME_H */
-

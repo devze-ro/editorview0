@@ -437,4 +437,3 @@ main(void)
   printf("editorview0 API 1: %d checks, %d failures\n", checks, failures);
   return failures == 0 ? 0 : 1;
 }
-

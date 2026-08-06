@@ -709,4 +709,3 @@ editorview0_document_frame_fits(const EditorView0Frame *view,
   }
   return 1;
 }
-

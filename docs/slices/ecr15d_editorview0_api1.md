@@ -64,4 +64,3 @@ This API slice does not claim final visual polish or production release. Visual
 captures have not yet been inspected, re10 has not yet adopted EditorView0, and
 the standalone premium proof host remains a later ECR-15 slice. Native Linux and
 Android validation were not run on this Windows machine.
-

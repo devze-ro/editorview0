@@ -28,4 +28,3 @@ cc -std=c11 -Wall -Wextra -Werror -O0 -g \
 if [ "${1:-}" != "no_run" ]; then
   "$OUT_DIR/editorview0_tests"
 fi
-

@@ -10,4 +10,3 @@
 #include "editorview/editorview_frame.h"
 
 #endif /* EDITORVIEW0_H */
-
