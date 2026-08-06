@@ -52,14 +52,15 @@ No dependency API or version was changed by this slice.
 - Strict MSVC C11 `/W4 /WX` build: passed.
 - Headless API acceptance: 77 checks, zero failures.
 - Deterministic layout/control/draw aggregate:
-  `11f0ac8ba856dea2`.
+  `6de13eb872d1cbf9`.
 - Wide/compact layout, light/dark/high contrast, pointer/keyboard parity,
   disabled state, Find editing/commit, label lookup, insufficient storage,
   invalid viewport/buffer, exact Editor0 viewport, and out-of-bounds document
   refusal: passed.
 - Compact-width label sizing and the minimal/complete-toolbar breakpoints were
-  corrected after inspection of a real re10 capture; the shared frame now
-  removes secondary controls before labels can clip.
+  corrected after inspection of real re10 captures; the shared frame now
+  removes secondary controls before toolbar labels can clip, and compact
+  Find/Replace actions retain their complete labels.
 - `git diff --check`: passed.
 
 ## Explicit non-claims

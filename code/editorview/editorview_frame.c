@@ -333,11 +333,11 @@ editorview0_build_layout(const EditorView0FrameInput *input,
                                           ui0_size_fixed(34), none, 0, UI0BoxFlag_Clip);
     ids->find_previous = editorview0_add_box(&frame->layout, "editorview.find.previous",
                                              ids->find_search_row, UI0Axis_X,
-                                             ui0_size_fixed(frame->compact ? 42 : 48),
+                                             ui0_size_fixed(frame->compact ? 48 : 56),
                                              ui0_size_fixed(34), none, 0, UI0BoxFlag_Clip);
     ids->find_next = editorview0_add_box(&frame->layout, "editorview.find.next",
                                          ids->find_search_row, UI0Axis_X,
-                                         ui0_size_fixed(frame->compact ? 42 : 48),
+                                         ui0_size_fixed(frame->compact ? 48 : 56),
                                          ui0_size_fixed(34), none, 0, UI0BoxFlag_Clip);
     ids->replace_input = editorview0_add_box(&frame->layout, "editorview.find.replace_input",
                                              ids->find_replace_row, UI0Axis_X,
@@ -345,15 +345,15 @@ editorview0_build_layout(const EditorView0FrameInput *input,
                                              ui0_size_fixed(34), none, 0, UI0BoxFlag_Clip);
     ids->replace_one = editorview0_add_box(&frame->layout, "editorview.find.replace_one",
                                            ids->find_replace_row, UI0Axis_X,
-                                           ui0_size_fixed(64), ui0_size_fixed(34),
+                                           ui0_size_fixed(72), ui0_size_fixed(34),
                                            none, 0, UI0BoxFlag_Clip);
     ids->replace_all = editorview0_add_box(&frame->layout, "editorview.find.replace_all",
                                            ids->find_replace_row, UI0Axis_X,
-                                           ui0_size_fixed(54), ui0_size_fixed(34),
+                                           ui0_size_fixed(56), ui0_size_fixed(34),
                                            none, 0, UI0BoxFlag_Clip);
     ids->close_find = editorview0_add_box(&frame->layout, "editorview.find.close",
                                           ids->find_search_row, UI0Axis_X,
-                                          ui0_size_fixed(36), ui0_size_fixed(34),
+                                          ui0_size_fixed(52), ui0_size_fixed(34),
                                           none, 0, UI0BoxFlag_Clip);
   }
 
