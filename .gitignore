@@ -1,0 +1,8 @@
+/build/win32/
+/build/linux/
+*.obj
+*.o
+*.exe
+*.pdb
+*.ilk
+

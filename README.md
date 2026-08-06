@@ -1,0 +1,63 @@
+# EditorView0
+
+EditorView0 is the reusable presentation layer for the Editor0 rich-text
+kernel. It composes one bounded editor window from:
+
+- Editor0 document geometry and interaction semantics;
+- UI0 layout, controls, focus, text fields, semantic tokens, and draw commands;
+- caller-owned frame storage, text buffers, and host actions.
+
+EditorView0 does not open windows, save files, own notes, choose a renderer, or
+implement product policy. A product such as re10 renders the returned UI0 draw
+commands, renders the Editor0 document frame inside `document_rect`, and applies
+the returned actions through its existing session/lifecycle rules.
+
+## Source consumption
+
+Add these include roots:
+
+- `editorview0/code`
+- the exact pinned `editor0/code`
+- the exact pinned `ui0/code`
+- the exact pinned `ground0/code`
+
+Include `editorview0.h`. Compile each dependency unity once and compile
+`editorview0.c` exactly once. Do not compile the source listed in
+`editorview0_manifest.txt` separately.
+
+The public API is `EDITORVIEW0_API_VERSION 1`. Exact development pins are in
+`vendor/*_dependency`.
+
+## Frame contract
+
+1. Initialize persistent `EditorView0State` once.
+2. Provide caller-owned layout, signal, control, text-input, draw-command, and
+   label arrays through `EditorView0Storage`.
+3. Build the shared chrome with `editorview0_build_frame`.
+4. Build Editor0 against `editorview0_document_viewport`.
+5. Require `editorview0_document_frame_fits` before presenting the composed
+   document.
+6. Render UI0 commands and resolve their text through
+   `editorview0_label_for_id`.
+7. Apply action flags in the product host. Save, recovery, and lifecycle policy
+   remain outside this package.
+
+The layout is responsive without hiding critical actions: a compact surface
+retains Save, Undo, Redo, Bold, Italic, and Find, while Find/Replace becomes two
+bounded rows. Light, dark, and high-contrast appearances are resolved only
+through UI0 semantic tokens.
+
+## Validation
+
+On Windows:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check_dependencies.ps1
+.\build\win32_build.bat
+```
+
+The strict build uses `/W4 /WX` and runs deterministic layout, interaction,
+keyboard, text-input, appearance, capacity, and Editor0-composition checks.
+The Linux entry point is provided for supported compile closure but native
+Linux validation must not be claimed unless it is actually run on Linux.
+
