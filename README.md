@@ -51,6 +51,15 @@ the complete formatting action set, while Find/Replace becomes two bounded
 rows. Light, dark, and high-contrast appearances are resolved only
 through UI0 semantic tokens.
 
+## Adoption status
+
+re10 is the first qualified production host for EditorView0 API 1. Its live
+note-editor header, toolbar, Find/Replace surface, responsive composition, and
+native-accessibility bounds come from the shared frame; product document,
+persistence, recovery, lifecycle, rendering, and operating-system policy stay
+in re10. See `docs/slices/ecr15e_re10_adoption_qualification.md` for the exact
+evidence and non-claims.
+
 ## Validation
 
 On Windows:
