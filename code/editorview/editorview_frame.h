@@ -53,6 +53,8 @@ enum
   EditorView0Action_InlineMenu    = (1u << 18),
   EditorView0Action_BlockMenu     = (1u << 19),
   EditorView0Action_TableMenu     = (1u << 20),
+  EditorView0Action_FocusFind     = (1u << 21),
+  EditorView0Action_FocusReplace  = (1u << 22),
 };
 
 typedef UI0U32 EditorView0ErrorFlags;

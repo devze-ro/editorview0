@@ -613,6 +613,8 @@ editorview0_build_frame(EditorView0State *state,
     editorview0_push_label(out_frame, storage, text_spec.id,
                            *input->find_buffer.length > 0 ? input->find_buffer.data : text_spec.placeholder,
                            *input->find_buffer.length > 0 ? *input->find_buffer.length : text_spec.placeholder_len);
+    if (ui0_signal_has(text_result.signal, UI0Signal_Pressed))
+      out_frame->actions |= EditorView0Action_FocusFind;
     if (text_result.edited) out_frame->actions |= EditorView0Action_FindEdited;
     if (text_result.committed) out_frame->actions |= EditorView0Action_FindCommitted;
 
@@ -642,6 +644,8 @@ editorview0_build_frame(EditorView0State *state,
     editorview0_push_label(out_frame, storage, text_spec.id,
                            *input->replace_buffer.length > 0 ? input->replace_buffer.data : text_spec.placeholder,
                            *input->replace_buffer.length > 0 ? *input->replace_buffer.length : text_spec.placeholder_len);
+    if (ui0_signal_has(text_result.signal, UI0Signal_Pressed))
+      out_frame->actions |= EditorView0Action_FocusReplace;
     if (text_result.edited) out_frame->actions |= EditorView0Action_ReplaceEdited;
 
     disabled = (!input->can_replace || input->read_only) ? UI0Control_Disabled : UI0Control_None;

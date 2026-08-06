@@ -291,6 +291,40 @@ test_pointer_and_keyboard_actions(void)
 }
 
 static void
+test_find_focus_actions(void)
+{
+  TestHarness harness;
+  EditorView0FrameInput input;
+  EditorView0Frame frame;
+  UI0Rect find_rect;
+  UI0Rect replace_rect;
+  harness_init(&harness);
+  input = harness_input(&harness, 960, 700);
+  input.find_open = 1;
+  CHECK(editorview0_build_frame(&harness.state, &input, &harness.storage, &frame),
+        "find focus seed frame builds");
+  CHECK(frame.text_inputs.record_count == 2, "find focus seed exposes both UI0 fields");
+  find_rect = frame.text_inputs.records[0].rect;
+  replace_rect = frame.text_inputs.records[1].rect;
+  input.frame_index += 1;
+  input.input = ui0_input_pointer(find_rect.x + 4, find_rect.y + 4, 1, 1, 0);
+  CHECK(editorview0_build_frame(&harness.state, &input, &harness.storage, &frame),
+        "find field press frame builds");
+  CHECK(editorview0_action_has(&frame, EditorView0Action_FocusFind),
+        "find field press returns a host focus action");
+  input.frame_index += 1;
+  input.input = ui0_input_pointer(find_rect.x + 4, find_rect.y + 4, 0, 0, 1);
+  CHECK(editorview0_build_frame(&harness.state, &input, &harness.storage, &frame),
+        "find field release frame builds");
+  input.frame_index += 1;
+  input.input = ui0_input_pointer(replace_rect.x + 4, replace_rect.y + 4, 1, 1, 0);
+  CHECK(editorview0_build_frame(&harness.state, &input, &harness.storage, &frame),
+        "replace field press frame builds");
+  CHECK(editorview0_action_has(&frame, EditorView0Action_FocusReplace),
+        "replace field press returns a host focus action");
+}
+
+static void
 test_find_text_editing(void)
 {
   TestHarness harness;
@@ -457,6 +491,7 @@ main(void)
   test_medium_toolbar_frame();
   test_semantic_appearances();
   test_pointer_and_keyboard_actions();
+  test_find_focus_actions();
   test_find_text_editing();
   test_disabled_save();
   test_document_composition_contract();

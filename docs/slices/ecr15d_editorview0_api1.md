@@ -49,7 +49,7 @@ No dependency API or version was changed by this slice.
 - PowerShell exact dependency/API/version guard: passed.
 - Architecture and ownership audit: passed.
 - Strict MSVC C11 `/W4 /WX` build: passed.
-- Headless API acceptance: 67 checks, zero failures.
+- Headless API acceptance: 74 checks, zero failures.
 - Deterministic layout/control/draw aggregate:
   `bb8946fb6a91d52a`.
 - Wide/compact layout, light/dark/high contrast, pointer/keyboard parity,
