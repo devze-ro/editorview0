@@ -124,6 +124,8 @@ typedef struct EditorView0FrameInput
   UI0B32 can_find_previous;
   UI0B32 can_find_next;
   UI0B32 can_replace;
+  UI0B32 can_replace_all;
+  UI0B32 find_busy;
   UI0TextInputBuffer find_buffer;
   UI0TextInputBuffer replace_buffer;
   UI0TextInputFrameInput find_input;

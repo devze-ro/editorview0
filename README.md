@@ -45,7 +45,7 @@ The public API is `EDITORVIEW0_API_VERSION 1`. Exact development pins are in
 7. Apply action flags in the product host. Save, recovery, and lifecycle policy
    remain outside this package.
 
-The layout is responsive without hiding or clipping critical actions: a minimal
+The layout is responsive without hiding or clipping critical actions. Find/Replace accepts separate Replace and Replace All availability and a busy state so every host can prevent duplicate work without local widget policy. The responsive contract: a minimal
 surface retains Save, Undo, Redo, More, and Find; medium and wide layouts expose
 the complete formatting action set, while Find/Replace becomes two bounded
 rows. Light, dark, and high-contrast appearances are resolved only

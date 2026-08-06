@@ -601,6 +601,8 @@ editorview0_build_frame(EditorView0State *state,
     text_spec.id = ui0_id_from_string("editorview.find.text");
     text_spec.box_index = ids.find_input;
     text_spec.root = UI0RootKind_Normal;
+    text_spec.flags = input->find_busy ?
+                        UI0TextInput_Disabled : UI0TextInput_None;
     text_spec.placeholder = "Find";
     text_spec.placeholder_len = 4;
     text_spec.frame_input = input->find_input;
@@ -620,18 +622,21 @@ editorview0_build_frame(EditorView0State *state,
 
     result = editorview0_button(state, out_frame, storage, "editorview.action.find_previous",
                                 ids.find_previous, "Prev",
-                                input->can_find_previous ? UI0Control_None : UI0Control_Disabled);
+                                input->can_find_previous && !input->find_busy ?
+                                  UI0Control_None : UI0Control_Disabled);
     editorview0_take_action(out_frame, result, EditorView0Action_FindPrevious);
     result = editorview0_button(state, out_frame, storage, "editorview.action.find_next",
                                 ids.find_next, "Next",
-                                input->can_find_next ? UI0Control_None : UI0Control_Disabled);
+                                input->can_find_next && !input->find_busy ?
+                                  UI0Control_None : UI0Control_Disabled);
     editorview0_take_action(out_frame, result, EditorView0Action_FindNext);
 
     memset(&text_spec, 0, sizeof(text_spec));
     text_spec.id = ui0_id_from_string("editorview.replace.text");
     text_spec.box_index = ids.replace_input;
     text_spec.root = UI0RootKind_Normal;
-    text_spec.flags = input->read_only ? UI0TextInput_Disabled : UI0TextInput_None;
+    text_spec.flags = (input->read_only || input->find_busy) ?
+                        UI0TextInput_Disabled : UI0TextInput_None;
     text_spec.placeholder = "Replace";
     text_spec.placeholder_len = 7;
     text_spec.frame_input = input->replace_input;
@@ -648,10 +653,13 @@ editorview0_build_frame(EditorView0State *state,
       out_frame->actions |= EditorView0Action_FocusReplace;
     if (text_result.edited) out_frame->actions |= EditorView0Action_ReplaceEdited;
 
-    disabled = (!input->can_replace || input->read_only) ? UI0Control_Disabled : UI0Control_None;
+    disabled = (!input->can_replace || input->read_only || input->find_busy) ?
+                 UI0Control_Disabled : UI0Control_None;
     result = editorview0_button(state, out_frame, storage, "editorview.action.replace_one",
                                 ids.replace_one, "Replace", disabled);
     editorview0_take_action(out_frame, result, EditorView0Action_ReplaceOne);
+    disabled = (!input->can_replace_all || input->read_only || input->find_busy) ?
+                 UI0Control_Disabled : UI0Control_None;
     result = editorview0_button(state, out_frame, storage, "editorview.action.replace_all",
                                 ids.replace_all, "All", disabled);
     editorview0_take_action(out_frame, result, EditorView0Action_ReplaceAll);

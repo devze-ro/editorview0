@@ -170,6 +170,7 @@ test_compact_find_frame(void)
   input.can_find_previous = 1;
   input.can_find_next = 1;
   input.can_replace = 1;
+  input.can_replace_all = 1;
   input.appearance = EditorView0Appearance_Dark;
   CHECK(editorview0_build_frame(&harness.state, &input, &harness.storage, &frame),
         "compact dark find frame builds");
@@ -186,6 +187,34 @@ test_compact_find_frame(void)
         "compact layout removes non-critical link chrome instead of overflowing");
   CHECK(control_for_id(&frame, ui0_id_from_string("editorview.action.save")) != 0,
         "compact layout retains the critical Save action");
+  input.frame_index += 1;
+  input.find_busy = 1;
+  CHECK(editorview0_build_frame(&harness.state, &input, &harness.storage, &frame),
+        "busy Find frame builds");
+  const UI0TextInputRecord *find_input =
+    editorview0_text_input_for_id(
+      &frame, ui0_id_from_string("editorview.find.text"));
+  const UI0TextInputRecord *replace_input =
+    editorview0_text_input_for_id(
+      &frame, ui0_id_from_string("editorview.replace.text"));
+  const UI0ControlRecord *previous =
+    editorview0_control_for_id(
+      &frame, ui0_id_from_string("editorview.action.find_previous"));
+  const UI0ControlRecord *replace_all =
+    editorview0_control_for_id(
+      &frame, ui0_id_from_string("editorview.action.replace_all"));
+  CHECK(find_input &&
+        (find_input->input_flags & UI0TextInput_Disabled) != 0,
+        "busy Find disables the shared query field");
+  CHECK(replace_input &&
+        (replace_input->input_flags & UI0TextInput_Disabled) != 0,
+        "busy Find disables the shared replacement field");
+  CHECK(previous &&
+        (previous->control_flags & UI0Control_Disabled) != 0,
+        "busy Find disables match navigation");
+  CHECK(replace_all &&
+        (replace_all->control_flags & UI0Control_Disabled) != 0,
+        "busy Find disables duplicate Replace All submission");
 }
 
 static void

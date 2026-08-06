@@ -19,6 +19,7 @@ The package exposes:
 - stable action flags rather than product callbacks or global policy;
 - stable label, control-record, and text-input-record lookup for rendering and
   native accessibility without local widget geometry;
+- separate neutral Replace/Replace All availability and Find busy-state projection;
 - an exact Editor0 document viewport and a composition-fit validator.
 
 ## Ownership closure
@@ -50,7 +51,7 @@ No dependency API or version was changed by this slice.
 - PowerShell exact dependency/API/version guard: passed.
 - Architecture and ownership audit: passed.
 - Strict MSVC C11 `/W4 /WX` build: passed.
-- Headless API acceptance: 77 checks, zero failures.
+- Headless API acceptance: 82 checks, zero failures.
 - Deterministic layout/control/draw aggregate:
   `6de13eb872d1cbf9`.
 - Wide/compact layout, light/dark/high contrast, pointer/keyboard parity,
