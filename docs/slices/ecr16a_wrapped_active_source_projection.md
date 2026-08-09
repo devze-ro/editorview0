@@ -2,6 +2,12 @@
 
 Date: 2026-08-09
 
+Status: implementation `b5c9cf958fee11762de1984380862a09e9a31474`
+and exact Editor0 hardening-pin refresh
+`ddc6472c6f1756a89db54393b7477291422a9fec` are published on
+`codex/ecr16a-wrapped-source-projection` and are ancestors of canonical
+`main`.
+
 ## Outcome
 
 EditorView0 API 1 now projects one cursor-owned logical source line as a single
