@@ -45,7 +45,7 @@ share a line number.
 - `EditorView0DocumentBuildInput` adds optional unsigned 64-bit
   `active_source_start` and `active_source_end` fields.
 - Editor0 is pinned exactly to coordinated ECR-16A producer
-  `057ca61358df9f26790883d680c9ce7f7a2e5b70`, API 1, version
+  `12935bd70ee0cb8a721c66a66bceba6f5df1d964`, API 1, version
   `0.2.0-dev`.
 - UI0 remains API 91 and ground0 Text/Presentation APIs remain 1/1.
 
@@ -76,6 +76,12 @@ Current local producer evidence:
 - `git diff --check`: passed.
 
 Native Linux and Android execution remain unclaimed on this Windows machine.
+
+The exact Editor0 pin was refreshed after the producer's API-1-compatible
+standard-selection placement hardening. EditorView0 source and behavior are
+unchanged: the new producer commit preserves API 1 and version `0.2.0-dev`.
+The dependency guard, architecture audit, strict build, and complete 112-check
+producer suite were rerun against that exact commit with zero failures.
 
 ## Remaining risk
 
