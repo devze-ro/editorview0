@@ -37,6 +37,56 @@ editorview0_document_find(const char *text, UI0U64 size, UI0U64 at,
 }
 
 static UI0B32
+editorview0_document_source_row_is_valid(const EditorHeadlessUiRow *row)
+{
+  return row && (row->text.str || row->text.size == 0) &&
+         row->source_end >= row->source_start &&
+         row->source_end - row->source_start >= row->text.size;
+}
+
+static UI0B32
+editorview0_document_cursor_belongs_to_row(
+  const EditorHeadlessUiFrame *source,
+  UI0U32 row_index)
+{
+  if (!source || !source->rows || row_index >= source->row_count) { return 0; }
+  const EditorHeadlessUiRow *row = source->rows + row_index;
+  UI0B32 cursor_at_end_belongs_here =
+    source->cursor == row->source_end &&
+    (row_index + 1 == source->row_count ||
+     source->rows[row_index + 1].source_start > source->cursor);
+  return source->cursor >= row->source_start &&
+         (source->cursor < row->source_end || cursor_at_end_belongs_here);
+}
+
+static UI0B32
+editorview0_document_rows_share_logical_line(
+  const EditorHeadlessUiRow *left,
+  const EditorHeadlessUiRow *right)
+{
+  return left && right &&
+         left->window_line == right->window_line &&
+         left->source_end == right->source_start &&
+         left->visual_line_index < ~(UI0U32)0 &&
+         right->visual_line_index == left->visual_line_index + 1 &&
+         (left->flags & EditorHeadlessUiRowFlag_SoftWrapped) != 0;
+}
+
+static UI0B32
+editorview0_document_row_intersects_source_range(
+  const EditorHeadlessUiRow *row,
+  UI0U64 range_start,
+  UI0U64 range_end)
+{
+  if (!row || range_end <= range_start) { return 0; }
+  if (row->source_start == row->source_end)
+  {
+    return row->source_start >= range_start && row->source_start < range_end;
+  }
+  return row->source_start < range_end && row->source_end > range_start;
+}
+
+static UI0B32
 editorview0_document_push_span(EditorView0DocumentFrame *frame,
                                const EditorView0DocumentStorage *storage,
                                UI0U32 row_index,
@@ -302,6 +352,13 @@ editorview0_document_build(const EditorView0DocumentBuildInput *input,
   frame.rows = storage->rows;
   frame.spans = storage->spans;
   frame.markers = storage->markers;
+  UI0B32 has_active_source_range =
+    input->active_source_start != 0 || input->active_source_end != 0;
+  if (has_active_source_range &&
+      input->active_source_end <= input->active_source_start)
+  {
+    return 0;
+  }
   UI0U32 source_count = input->source->row_count;
   if (source_count > storage->row_capacity)
   {
@@ -310,13 +367,45 @@ editorview0_document_build(const EditorView0DocumentBuildInput *input,
   }
   for (UI0U32 row_index = 0; row_index < source_count; row_index += 1)
   {
-    const EditorHeadlessUiRow *source = input->source->rows + row_index;
-    if ((!source->text.str && source->text.size) ||
-        source->source_end < source->source_start ||
-        source->source_end - source->source_start < source->text.size)
+    if (!editorview0_document_source_row_is_valid(
+          input->source->rows + row_index))
     {
       return 0;
     }
+  }
+
+  UI0U32 active_first = source_count;
+  UI0U32 active_one_past_last = source_count;
+  if (input->reveal_active_source && !has_active_source_range)
+  {
+    for (UI0U32 row_index = 0; row_index < source_count; row_index += 1)
+    {
+      if (editorview0_document_cursor_belongs_to_row(input->source,
+                                                      row_index))
+      {
+        active_first = row_index;
+        active_one_past_last = row_index + 1;
+        while (active_first > 0 &&
+               editorview0_document_rows_share_logical_line(
+                 input->source->rows + active_first - 1,
+                 input->source->rows + active_first))
+        {
+          active_first -= 1;
+        }
+        while (active_one_past_last < source_count &&
+               editorview0_document_rows_share_logical_line(
+                 input->source->rows + active_one_past_last - 1,
+                 input->source->rows + active_one_past_last))
+        {
+          active_one_past_last += 1;
+        }
+        break;
+      }
+    }
+  }
+  for (UI0U32 row_index = 0; row_index < source_count; row_index += 1)
+  {
+    const EditorHeadlessUiRow *source = input->source->rows + row_index;
     EditorView0DocumentRow *row = storage->rows + frame.row_count;
     *row = (EditorView0DocumentRow){0};
     row->source_row = source;
@@ -327,14 +416,11 @@ editorview0_document_build(const EditorView0DocumentBuildInput *input,
     {
       row->flags |= EditorView0DocumentRow_SoftWrapped;
     }
-    UI0B32 cursor_at_end_belongs_here =
-      (input->source->cursor == source->source_end &&
-       (row_index + 1 == source_count ||
-        input->source->rows[row_index + 1].source_start > input->source->cursor));
     UI0B32 active = input->reveal_active_source &&
-                    input->source->cursor >= source->source_start &&
-                    (input->source->cursor < source->source_end ||
-                     cursor_at_end_belongs_here);
+      (has_active_source_range ?
+        editorview0_document_row_intersects_source_range(
+          source, input->active_source_start, input->active_source_end) :
+        (row_index >= active_first && row_index < active_one_past_last));
     UI0U64 start = 0;
     UI0U64 end = source->text.size;
     const char *text = (const char *)source->text.str;

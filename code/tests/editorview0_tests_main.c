@@ -526,6 +526,8 @@ main(void)
   test_disabled_save();
   test_document_composition_contract();
   test_rich_document_projection();
+  test_wrapped_active_source_projection();
+  test_explicit_active_source_range();
   test_invalid_inputs_and_capacity();
   test_deterministic_frame();
   printf("editorview0 API 1: %d checks, %d failures\n", checks, failures);

@@ -113,6 +113,12 @@ typedef struct EditorView0DocumentBuildInput
 {
   const EditorHeadlessUiFrame *source;
   UI0B32 reveal_active_source;
+  /*
+   * Optional caller-owned half-open source range.  The zero/default pair
+   * keeps cursor-derived active-logical-line behavior.
+   */
+  UI0U64 active_source_start;
+  UI0U64 active_source_end;
 } EditorView0DocumentBuildInput;
 
 typedef struct EditorView0DocumentFrame

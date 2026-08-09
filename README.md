@@ -45,6 +45,24 @@ The public API is `EDITORVIEW0_API_VERSION 1`. Exact development pins are in
 7. Apply action flags in the product host. Save, recovery, and lifecycle policy
    remain outside this package.
 
+## Rich-document projection
+
+`editorview0_document_build` preserves the Editor0 frame's exact visual rows
+and source-byte identity while projecting reusable rich spans and markers. When
+`reveal_active_source` is enabled, a zero/default `active_source_start` and
+`active_source_end` pair derives the cursor-owned logical line and reveals
+exact source on every consecutive soft-wrapped visual row in that line. A
+caller that already owns a larger active-block decision may instead provide a
+non-empty half-open `[active_source_start, active_source_end)` range. Every
+visible row intersecting that neutral range reveals exact source; note, vault,
+Markdown-block, and persistence policy remain outside EditorView0.
+
+The input must be zero-initialized. A nonzero explicit range requires
+`active_source_start < active_source_end`; reversed or nonzero empty ranges fail
+instead of silently falling back to cursor behavior. Caret, selection,
+hit-testing, shaping, and scroll visibility remain authoritative in the
+supplied Editor0 frame.
+
 The layout is responsive without hiding or clipping critical actions. Find/Replace accepts separate Replace and Replace All availability and a busy state so every host can prevent duplicate work without local widget policy. The responsive contract: a minimal
 surface retains Save, Undo, Redo, More, and Find; medium and wide layouts expose
 the complete formatting action set, while Find/Replace becomes two bounded
